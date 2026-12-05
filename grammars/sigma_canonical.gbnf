@@ -1,0 +1,54 @@
+# Canonical Sigma Rule GBNF Grammar for llama.cpp
+# Enforces fixed key order, 2-space/4-space indentation, closed value domains,
+# lightweight unbounded character repetitions (avoiding GBNF state explosion),
+# pipe-free selection values, and pySigma-compatible fields and ATT&CK tags.
+
+root ::= title-line id-line status-line description-line logsource-block detection-block level-line tags-block
+
+title-line ::= "title: '" title-str "'\n"
+id-line ::= "id: " uuid-v4 "\n"
+status-line ::= "status: " status-val "\n"
+description-line ::= "description: '" desc-str "'\n"
+
+logsource-block ::= "logsource:\n  category: " log-category "\n  product: " log-product "\n"
+
+detection-block ::= "detection:\n  selection:\n" selection-entry{1,4} "  condition: selection\n"
+selection-entry ::= string-entry | eventid-entry
+string-entry ::= "    " field-name modifier? ": '" value-str "'\n"
+eventid-entry ::= "    EventID: " digit{1,5} "\n"
+
+level-line ::= "level: " level-val "\n"
+
+tags-block ::= "tags:\n" tag-item{1,3}
+tag-item ::= "  - attack.t" digit{4} ("." digit{3})? "\n"
+
+status-val ::= "experimental" | "test" | "stable"
+
+log-category ::= "process_creation" | "registry_event" | "file_event" | "powershell" | "network_connection" | "dns_query" | "webserver"
+
+log-product ::= "windows" | "linux"
+
+field-name ::= "Image" | "OriginalFileName" | "CommandLine" | "ParentImage" | "ParentCommandLine" | "TargetObject" | "Details" | "TargetFilename" | "ScriptBlockText" | "DestinationIp" | "DestinationPort" | "DestinationHostname" | "QueryName" | "User"
+
+modifier ::= "|contains" | "|endswith" | "|startswith"
+
+level-val ::= "low" | "medium" | "high" | "critical"
+
+uuid-v4 ::= hex{8} "-" hex{4} "-4" hex{3} "-" uuid-variant hex{3} "-" hex{12}
+hex ::= [0-9a-f]
+uuid-variant ::= [89ab]
+digit ::= [0-9]
+
+# Printable ASCII excluding single quote (0x27) and control characters.
+# First character must be non-whitespace to prevent empty or blank values.
+# Lightweight +/* quantifiers avoid unrolling hundreds of GBNF parser states per token.
+title-str ::= nonspace-safe-char safe-char+
+desc-str ::= nonspace-safe-char safe-char+
+value-str ::= nonspace-val-char val-char*
+
+nonspace-safe-char ::= [\x21-\x26\x28-\x7e]
+safe-char ::= [\x20-\x26\x28-\x7e]
+
+# Selection values also exclude pipe '|' (0x7c) so modifiers cannot leak into literal values.
+nonspace-val-char ::= [\x21-\x26\x28-\x7b\x7d-\x7e]
+val-char ::= [\x20-\x26\x28-\x7b\x7d-\x7e]
