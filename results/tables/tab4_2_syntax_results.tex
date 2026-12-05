@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[Resultados sintácticos y de compilabilidad]{Resultados de la cascada de validación determinista por configuración (Bloque 1, n=100 por configuración). Elaboración propia.}
+\label{tab:syntax_results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r r r r}
+\hline
+\textbf{Configuración} & \textbf{CR} & \textbf{PyYAML} & \textbf{Esquema} & \textbf{pySigma} & \textbf{Prec. Esq.} & \textbf{Cercas MD} & \textbf{YAML s/cercas} \\
+\hline
+3B Libre & 0.0\,\% & 98.0\,\% & 0.0\,\% & 0.0\,\% & 72.9\,\% & 0.0\,\% & 2.0\,\% \\
+3B GBNF & 100.0\,\% & 100.0\,\% & 100.0\,\% & 100.0\,\% & 100.0\,\% & 0.0\,\% & 0.0\,\% \\
+7B Libre & 88.0\,\% & 89.0\,\% & 89.0\,\% & 88.0\,\% & 89.0\,\% & 0.0\,\% & 11.0\,\% \\
+7B GBNF & 99.0\,\% & 100.0\,\% & 100.0\,\% & 99.0\,\% & 100.0\,\% & 0.0\,\% & 0.0\,\% \\
+\hline
+\end{tabularx}
+\end{table}

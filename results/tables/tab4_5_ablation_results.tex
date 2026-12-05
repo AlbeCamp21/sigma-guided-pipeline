@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption[Ablación de reintentos en Qwen2.5-7B-Instruct]{Estudio de ablación en Qwen2.5-7B-Instruct comparando reintentos secuenciales con retroalimentación de errores (K=1, K=2) frente a decodificación guiada GBNF en un solo paso. Elaboración propia.}
+\label{tab:ablation_results}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r r r}
+\hline
+\textbf{Estrategia} & \textbf{Compilables (CR)} & \textbf{Fallos persist.} & \textbf{Tokens extra} & \textbf{Latencia acum. (s)} \\
+\hline
+7B Libre (K=0 línea base) & 88/100 (88.0\,\%) & 12 & 0 & 5.79 \\
+7B Libre (+K=1 reintento) & 90/100 (90.0\,\%) & 10 & 18,604 & 6.78 \\
+7B Libre (+K=2 reintentos) & 90/100 (90.0\,\%) & 10 & 34,190 & 7.66 \\
+\hline
+7B GBNF (un solo paso) & 99/100 (99.0\,\%) & 1 & 0 & 10.40 \\
+\hline
+\end{tabularx}
+\end{table}
