@@ -1,0 +1,53 @@
+project:
+  name: sigma-guided-pipeline
+  seed: 42
+
+paths:
+  raw_data_dir: data/raw
+  benchmark_file: data/benchmark_100.jsonl
+  models_dir: models
+  models_manifest: models/models_manifest.json
+  grammar_file: grammars/sigma_canonical.gbnf
+  prompt_file: prompts/sigma_system.txt
+  db_path: results/experiments.db
+  figures_dir: results/figures
+  tables_dir: results/tables
+  summary_report: results/summary_report.md
+
+dataset:
+  tram2_count: 60
+  annoctr_count: 40
+  total_count: 100
+  min_tokens: 30
+  max_tokens: 1024
+  stability_tram2_count: 12
+  stability_annoctr_count: 8
+  stability_repeats: 3
+  stability_warmup: 3
+
+models:
+  - key: qwen2.5-3b
+    name: Qwen2.5-3B-Instruct
+    repo_id: Qwen/Qwen2.5-3B-Instruct-GGUF
+    filename: qwen2.5-3b-instruct-q4_k_m.gguf
+    n_gpu_layers: -1
+    fallback_gpu_layers: [28, 24, 16, 0]
+  - key: qwen2.5-7b
+    name: Qwen2.5-7B-Instruct
+    repo_id: Qwen/Qwen2.5-7B-Instruct-GGUF
+    filename: qwen2.5-7b-instruct-q4_k_m.gguf
+    n_gpu_layers: -1
+    fallback_gpu_layers: [26, 24, 20, 16, 12, 0]
+
+inference:
+  temperature: 0.0
+  seed: 42
+  max_tokens: 1024
+  n_ctx: 2048
+  n_batch: 512
+  verbose: false
+
+ablation:
+  target_model: Qwen2.5-7B-Instruct
+  target_mode: free
+  max_retries: 2

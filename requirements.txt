@@ -1,0 +1,16 @@
+# Install llama-cpp-python separately with CUDA wheels:
+# pip install llama-cpp-python --only-binary=llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+nvidia-cuda-runtime-cu12
+nvidia-cublas-cu12
+huggingface-hub>=0.25.0
+PyYAML>=6.0.2
+pySigma>=0.11.0
+pySigma-backend-elasticsearch>=1.1.0
+requests>=2.32.0
+tqdm>=4.66.0
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.14.0
+matplotlib>=3.9.0
+seaborn>=0.13.0
+pytest>=8.3.0
